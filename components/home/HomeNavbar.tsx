@@ -6,15 +6,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { headingFont } from "./fonts";
+import { navLinks } from "./links";
 import s from "./home.module.css";
-
-const navLinks = [
-  { href: "/", label: "Beranda" },
-  { href: "/profil", label: "Profil" },
-  { href: "/program-kerja", label: "Program Kerja" },
-  { href: "https://docs.google.com/forms/d/e/1FAIpQLSe4VFTHU4H6u60ePmcpdBLWS6GFjhPdUpUf7eHXcyQn0NSEsg/viewform?pli=1", label: "Pengaduan", external: true },
-  { href: "/laporan", label: "Laporan" },
-];
 
 export default function HomeNavbar() {
   const pathname = usePathname();
