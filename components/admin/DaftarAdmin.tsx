@@ -6,7 +6,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { ImageIcon } from "lucide-react";
 import { supabase } from "@/src/lib/supabase";
 
-type Kartu = { judul: string; info: ReactNode; isi?: string | null; foto?: string | null; lihat: string };
+type Kartu = { judul: string; info: ReactNode; isi?: string | null; foto?: string | null; lihat: string; labelLihat?: string };
 
 const aksi =
   "flex min-h-11 items-center justify-center rounded-lg border border-zinc-700 text-sm font-medium transition hover:bg-zinc-800 disabled:opacity-50 sm:border-0 sm:px-3 sm:text-base";
@@ -17,6 +17,7 @@ export default function DaftarAdmin<T extends { id: number }>({
   basis,
   tabel,
   urut,
+  keterangan,
   kartu,
   hapusBerkas,
 }: {
@@ -24,6 +25,7 @@ export default function DaftarAdmin<T extends { id: number }>({
   basis: string;
   tabel: string;
   urut: string[];
+  keterangan?: string;
   kartu: (item: T) => Kartu;
   /** Dipanggil setelah datanya terhapus. Mengembalikan pesan kalau berkasnya gagal dihapus. */
   hapusBerkas: (item: T) => Promise<string>;
@@ -68,6 +70,7 @@ export default function DaftarAdmin<T extends { id: number }>({
         </Link>
       </div>
 
+      {keterangan && <p className="mb-6 text-sm text-gray-400">{keterangan}</p>}
       {error && <p role="alert" className="mb-4 break-words rounded-lg bg-red-600/20 p-3 text-red-400">{error}</p>}
       {items === null && <p className="text-gray-400">Memuat...</p>}
       {items?.length === 0 && !error && (
@@ -95,7 +98,7 @@ export default function DaftarAdmin<T extends { id: number }>({
               </div>
 
               <div className="grid shrink-0 grid-cols-3 gap-2 sm:flex sm:gap-0">
-                <Link href={k.lihat} target="_blank" aria-label={`Lihat ${k.judul}`} className={`${aksi} text-gray-300`}>Lihat</Link>
+                <Link href={k.lihat} target="_blank" aria-label={`${k.labelLihat ?? "Lihat"} ${k.judul}`} className={`${aksi} text-gray-300`}>{k.labelLihat ?? "Lihat"}</Link>
                 <Link href={`${basis}/${item.id}/edit`} aria-label={`Edit ${k.judul}`} className={`${aksi} text-yellow-500`}>Edit</Link>
                 <button type="button" aria-label={`Hapus ${k.judul}`} onClick={() => handleDelete(item, k.judul)} disabled={deleting !== null} className={`${aksi} text-red-400`}>
                   {deleting === item.id ? "Menghapus..." : "Hapus"}

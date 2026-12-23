@@ -1,0 +1,42 @@
+/* Sampul buku. Berdiri sendiri, karena dipakai juga di halaman admin. */
+.book {
+  --blue: #043666;
+  --navy: #022548;
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  width: 188px;
+  aspect-ratio: 0.707;
+  padding: 20px 16px 16px 26px;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(90deg, #011a34 9px, rgb(255 255 255 / 0.16) 9px 10px, transparent 10px), linear-gradient(160deg, var(--blue), var(--navy) 70%);
+  box-shadow: 0 10px 20px -10px rgb(2 37 72 / 0.55);
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.book::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -58%;
+  bottom: -34%;
+  width: 150%;
+  aspect-ratio: 1;
+  background: url("/motif-footer.svg") center / contain no-repeat;
+}
+.book img { width: 34px; height: 34px; object-fit: contain; }
+.bookTitle {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: 18px;
+  font-family: var(--home-heading), "Arial Narrow", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.16;
+  text-transform: uppercase;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+}
+.bookFoot { margin-top: auto; font-size: 10px; line-height: 1.4; color: rgb(255 255 255 / 0.75); }

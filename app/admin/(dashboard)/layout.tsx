@@ -9,6 +9,7 @@ import { supabase } from "../../../src/lib/supabase"
 const menu = [
   { name: "Program Kerja", href: "/admin/program-kerja", icon: "📋" },
   { name: "Laporan", href: "/admin/laporan", icon: "📝" },
+  { name: "Guidebook", href: "/admin/guidebook", icon: "📘" },
 ]
 
 function MenuAdmin({ onPilih }: { onPilih?: () => void }) {
@@ -65,7 +66,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-zinc-950 text-white lg:flex">
       {/* Layar lebar: menu di samping */}
-      <aside className="hidden w-64 shrink-0 bg-zinc-900 border-r border-zinc-800 p-6 lg:flex flex-col">
+      <aside className="hidden sticky top-0 h-dvh w-64 shrink-0 overflow-y-auto bg-zinc-900 border-r border-zinc-800 p-6 lg:flex flex-col">
         <p className="text-xl font-bold text-yellow-500 mb-8">Admin Demustar</p>
         <MenuAdmin />
       </aside>
