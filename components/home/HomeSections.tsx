@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import BlueprintArt from "./BlueprintArt";
+import ParliamentArt from "./ParliamentArt";
 import { ArrowUpRight, Icon, Instagram } from "./icons";
 import s from "./home.module.css";
 
@@ -136,7 +136,7 @@ export function FeatureSection() {
 export function AboutSection() {
   return (
     <section className={`${s.section} ${s.about}`}>
-      <BlueprintArt />
+      <ParliamentArt />
       <div className={`${s.container} ${s.aboutGrid}`}>
         <div className={s.aboutPhoto}>
           <Image
@@ -150,7 +150,6 @@ export function AboutSection() {
             <p>Dewan Musyawarah Taruna</p>
             <p>Politeknik Pengayoman Indonesia</p>
           </div>
-          <div className={s.aboutDate}>Berdiri 5 Juni 2025</div>
         </div>
 
         <div className={s.aboutText}>

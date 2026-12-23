@@ -212,7 +212,7 @@
 .stripSocial:hover p:first-child { text-decoration: underline; text-underline-offset: 4px; }
 
 /* ---------- Tiga fitur ---------- */
-.features { border-bottom: 1px solid var(--line); }
+.features { background: #fff; }
 .featureGrid { display: grid; grid-template-columns: repeat(3, 1fr); }
 .feature {
   display: flex;
@@ -246,66 +246,45 @@
 }
 
 /* ---------- Tentang ---------- */
-.about { position: relative; isolation: isolate; overflow: hidden; background: var(--navy); }
-/* Tekstur grain: ubin noise statis yang diulang, bukan filter yang dihitung terus */
-.about::before {
-  content: "";
+.about { position: relative; isolation: isolate; overflow: hidden; padding-block: 72px; background: #fff; }
+/* Kursi sidang berpusat di bawah kolom teks, memudar ke atas */
+.parliament {
   position: absolute;
   z-index: -1;
-  inset: 0;
+  bottom: 0;
+  left: calc(var(--gutter) + var(--content) * 0.24);
+  width: 1040px;
+  max-width: none;
+  translate: -50% 0;
   pointer-events: none;
-  opacity: 0.08;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2.4 0 0 0 -.85'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 240px;
+  stroke: var(--blue);
+  stroke-linecap: round;
+  mask-image: linear-gradient(transparent, #000 45%);
 }
-.blueprint {
-  position: absolute;
-  z-index: -1;
-  bottom: -40px;
-  left: -60px;
-  width: 1000px;
-  pointer-events: none;
-  opacity: 0.14;
-  mask-image: linear-gradient(90deg, #000 35%, transparent 95%);
-  animation: drift 9s ease-in-out infinite alternate;
-}
-.blueprint svg { display: block; width: 100%; }
-.wheel { animation: wheel 120s linear infinite; }
-@keyframes drift { from { transform: translateX(-15px); } to { transform: translateX(15px); } }
-@keyframes wheel { to { transform: rotate(360deg); } }
-.about .eyebrow { color: #a9c6e6; }
-.about .heading { color: #fff; }
-.about .button { color: var(--navy); background: #fff; }
-.about .button::before,
-.about .button::after { background: #eaf0f7; }
+.parliament path { opacity: 0.08; animation: voice 6.5s ease-in-out infinite; }
+@keyframes voice { 0%, 50%, 100% { opacity: 0.08; } 22% { opacity: 0.22; } }
 .aboutGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
 .aboutText { order: -1; }
-.aboutText > p { margin-top: 22px; font-size: 17px; color: rgb(255 255 255 / 0.78); }
-.aboutText strong { color: #fff; }
+.aboutText > p { margin-top: 22px; font-size: 17px; color: #4b4b55; }
+.aboutText strong { color: var(--text); }
 .aboutText .button { margin-top: 40px; }
 .aboutPhoto { position: relative; height: 520px; overflow: hidden; }
-.aboutPhoto img { object-fit: cover; }
+.aboutPhoto img { object-fit: cover; transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.aboutPhoto:hover img { transform: scale(1.06); }
 .aboutHover {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-content: center;
-  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 32px;
   color: #fff;
-  background: rgb(5 27 51 / 0.78);
+  background: linear-gradient(transparent 62%, rgb(2 37 72 / 0.72) 86%);
   opacity: 0;
-  transition: opacity 0.4s ease;
+  transition: opacity 0.6s ease;
 }
 .aboutHover div { font-family: var(--heading); font-size: 40px; font-weight: 700; line-height: 1.3; }
 .aboutPhoto:hover .aboutHover { opacity: 1; }
-.aboutDate {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  padding: 18px 32px;
-  font-weight: 700;
-  color: #fff;
-  background: var(--blue);
-}
 
 /* ---------- Program kerja ---------- */
 .program { background: #eaf0f7; }
@@ -548,7 +527,8 @@
   .heroContent { padding-block: 88px 72px; }
   .heroTitle { font-size: 52px; }
 
-  .aboutGrid { grid-template-columns: 1fr; gap: 48px; }
+  .about { padding-block: 56px; }
+  .aboutGrid { grid-template-columns: 1fr; gap: 40px; }
   .aboutText { order: 0; }
   .aboutPhoto { height: 420px; }
   .programHead { grid-template-columns: 1fr; }
@@ -585,9 +565,9 @@
   .feature:first-child { border-left: 0; }
   .feature + .feature { border-top: 1px solid var(--line); }
 
-  .blueprint { width: 620px; opacity: 0.09; }
+  .about { padding-block: 48px; }
+  .parliament { left: 50%; width: 560px; opacity: 0.7; }
   .aboutPhoto { height: 280px; }
-  .aboutDate { padding: 12px 20px; }
   .aboutHover div { font-size: 30px; }
 
   .programGrid { --offset: 14px; grid-template-columns: minmax(0, 1fr); margin-top: 52px; }
