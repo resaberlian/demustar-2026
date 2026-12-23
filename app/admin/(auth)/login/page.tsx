@@ -30,8 +30,8 @@ export default function AdminLogin() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center">
-      <div className="w-full max-w-md bg-zinc-900 p-8 rounded-xl space-y-5">
+    <div className="min-h-screen flex items-center justify-center bg-zinc-950 px-4 text-white">
+      <div className="w-full max-w-md bg-zinc-900 p-6 sm:p-8 rounded-xl space-y-5">
         <h1 className="text-2xl font-bold text-center">
           Login Admin Demustar
         </h1>

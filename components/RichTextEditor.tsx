@@ -3,19 +3,25 @@
 import { useEditor, EditorContent } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import Placeholder from "@tiptap/extension-placeholder";
-import { useEffect } from "react";
+import { useRef } from "react";
 
 interface RichTextEditorProps {
+  /** Isi awal. Setelah itu editor menyimpan isinya sendiri. */
   content: string;
   onChange: (content: string) => void;
   placeholder?: string;
+  label?: string;
 }
 
 export default function RichTextEditor({
   content,
   onChange,
   placeholder = "Tulis sesuatu...",
+  label,
 }: RichTextEditorProps) {
+  // Editor merapikan HTML saat dibuka. Selama tidak ada yang diketik, isi aslinya yang dipakai.
+  const isiAwal = useRef("");
+
   const editor = useEditor({
     extensions: [
       StarterKit,
@@ -24,37 +30,37 @@ export default function RichTextEditor({
       }),
     ],
     content,
+    onCreate: ({ editor }) => {
+      isiAwal.current = editor.getHTML();
+    },
     onUpdate: ({ editor }) => {
-      onChange(editor.getHTML());
+      const html = editor.getHTML();
+      onChange(html === isiAwal.current ? content : html);
     },
     editorProps: {
       attributes: {
-        class:
-          "prose prose-invert max-w-none focus:outline-none min-h-[150px] p-4 bg-black border border-gray-700 rounded-b",
+        role: "textbox",
+        "aria-multiline": "true",
+        "aria-label": label ?? placeholder,
+        class: "prose prose-invert max-w-none focus:outline-none min-h-[150px] p-4 break-words",
       },
     },
     immediatelyRender: false, // ← FIX: Disable SSR rendering
   });
 
-  useEffect(() => {
-    if (editor && content !== editor.getHTML()) {
-      editor.commands.setContent(content);
-    }
-  }, [content, editor]);
-
   if (!editor) return null;
 
   return (
-    <div className="border border-gray-700 rounded" suppressHydrationWarning>
+    <div className="overflow-hidden rounded-lg border border-zinc-700 bg-zinc-950 transition focus-within:border-yellow-500" suppressHydrationWarning>
       {/* Toolbar */}
-      <div className="flex flex-wrap gap-2 p-2 bg-gray-900 border-b border-gray-700 rounded-t">
+      <div className="flex flex-wrap gap-1 border-b border-zinc-700 bg-zinc-900 p-2 sm:gap-2">
         <button
           type="button"
           onClick={() => editor.chain().focus().toggleBold().run()}
-          className={`px-3 py-1 rounded text-sm font-semibold ${
+          className={`min-h-11 min-w-11 px-3 rounded text-sm lg:min-h-8 lg:min-w-0 font-semibold ${
             editor.isActive("bold")
               ? "bg-yellow-500 text-black"
-              : "bg-gray-800 text-white hover:bg-gray-700"
+              : "bg-zinc-800 text-white hover:bg-zinc-700"
           }`}
         >
           B
@@ -63,10 +69,10 @@ export default function RichTextEditor({
         <button
           type="button"
           onClick={() => editor.chain().focus().toggleItalic().run()}
-          className={`px-3 py-1 rounded text-sm italic ${
+          className={`min-h-11 min-w-11 px-3 rounded text-sm lg:min-h-8 lg:min-w-0 italic ${
             editor.isActive("italic")
               ? "bg-yellow-500 text-black"
-              : "bg-gray-800 text-white hover:bg-gray-700"
+              : "bg-zinc-800 text-white hover:bg-zinc-700"
           }`}
         >
           I
@@ -75,26 +81,26 @@ export default function RichTextEditor({
         <button
           type="button"
           onClick={() => editor.chain().focus().toggleStrike().run()}
-          className={`px-3 py-1 rounded text-sm line-through ${
+          className={`min-h-11 min-w-11 px-3 rounded text-sm lg:min-h-8 lg:min-w-0 line-through ${
             editor.isActive("strike")
               ? "bg-yellow-500 text-black"
-              : "bg-gray-800 text-white hover:bg-gray-700"
+              : "bg-zinc-800 text-white hover:bg-zinc-700"
           }`}
         >
           S
         </button>
 
-        <div className="w-px bg-gray-700" />
+        <div className="hidden w-px bg-zinc-700 sm:block" />
 
         <button
           type="button"
           onClick={() =>
             editor.chain().focus().toggleHeading({ level: 2 }).run()
           }
-          className={`px-3 py-1 rounded text-sm font-bold ${
+          className={`min-h-11 min-w-11 px-3 rounded text-sm lg:min-h-8 lg:min-w-0 font-bold ${
             editor.isActive("heading", { level: 2 })
               ? "bg-yellow-500 text-black"
-              : "bg-gray-800 text-white hover:bg-gray-700"
+              : "bg-zinc-800 text-white hover:bg-zinc-700"
           }`}
         >
           H2
@@ -105,24 +111,24 @@ export default function RichTextEditor({
           onClick={() =>
             editor.chain().focus().toggleHeading({ level: 3 }).run()
           }
-          className={`px-3 py-1 rounded text-sm font-bold ${
+          className={`min-h-11 min-w-11 px-3 rounded text-sm lg:min-h-8 lg:min-w-0 font-bold ${
             editor.isActive("heading", { level: 3 })
               ? "bg-yellow-500 text-black"
-              : "bg-gray-800 text-white hover:bg-gray-700"
+              : "bg-zinc-800 text-white hover:bg-zinc-700"
           }`}
         >
           H3
         </button>
 
-        <div className="w-px bg-gray-700" />
+        <div className="hidden w-px bg-zinc-700 sm:block" />
 
         <button
           type="button"
           onClick={() => editor.chain().focus().toggleBulletList().run()}
-          className={`px-3 py-1 rounded text-sm ${
+          className={`min-h-11 min-w-11 px-3 rounded text-sm lg:min-h-8 lg:min-w-0 ${
             editor.isActive("bulletList")
               ? "bg-yellow-500 text-black"
-              : "bg-gray-800 text-white hover:bg-gray-700"
+              : "bg-zinc-800 text-white hover:bg-zinc-700"
           }`}
         >
           • List
@@ -131,35 +137,35 @@ export default function RichTextEditor({
         <button
           type="button"
           onClick={() => editor.chain().focus().toggleOrderedList().run()}
-          className={`px-3 py-1 rounded text-sm ${
+          className={`min-h-11 min-w-11 px-3 rounded text-sm lg:min-h-8 lg:min-w-0 ${
             editor.isActive("orderedList")
               ? "bg-yellow-500 text-black"
-              : "bg-gray-800 text-white hover:bg-gray-700"
+              : "bg-zinc-800 text-white hover:bg-zinc-700"
           }`}
         >
           1. List
         </button>
 
-        <div className="w-px bg-gray-700" />
+        <div className="hidden w-px bg-zinc-700 sm:block" />
 
         <button
           type="button"
           onClick={() => editor.chain().focus().toggleBlockquote().run()}
-          className={`px-3 py-1 rounded text-sm ${
+          className={`min-h-11 min-w-11 px-3 rounded text-sm lg:min-h-8 lg:min-w-0 ${
             editor.isActive("blockquote")
               ? "bg-yellow-500 text-black"
-              : "bg-gray-800 text-white hover:bg-gray-700"
+              : "bg-zinc-800 text-white hover:bg-zinc-700"
           }`}
         >
-          " Quote
+          &ldquo; Quote
         </button>
 
-        <div className="w-px bg-gray-700" />
+        <div className="hidden w-px bg-zinc-700 sm:block" />
 
         <button
           type="button"
           onClick={() => editor.chain().focus().setHorizontalRule().run()}
-          className="px-3 py-1 rounded text-sm bg-gray-800 text-white hover:bg-gray-700"
+          className="min-h-11 min-w-11 px-3 rounded text-sm lg:min-h-8 lg:min-w-0 bg-zinc-800 text-white hover:bg-zinc-700"
         >
           ―
         </button>
@@ -168,7 +174,7 @@ export default function RichTextEditor({
           type="button"
           onClick={() => editor.chain().focus().undo().run()}
           disabled={!editor.can().undo()}
-          className="px-3 py-1 rounded text-sm bg-gray-800 text-white hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="min-h-11 min-w-11 px-3 rounded text-sm lg:min-h-8 lg:min-w-0 bg-zinc-800 text-white hover:bg-zinc-700 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           ↶ Undo
         </button>
@@ -177,7 +183,7 @@ export default function RichTextEditor({
           type="button"
           onClick={() => editor.chain().focus().redo().run()}
           disabled={!editor.can().redo()}
-          className="px-3 py-1 rounded text-sm bg-gray-800 text-white hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="min-h-11 min-w-11 px-3 rounded text-sm lg:min-h-8 lg:min-w-0 bg-zinc-800 text-white hover:bg-zinc-700 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           ↷ Redo
         </button>

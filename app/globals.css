@@ -135,3 +135,9 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans), sans-serif;
 }
+/* Menu geser admin di ponsel */
+html:has(.laci-admin[open]) { overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .laci-admin[open] { animation: laci-admin 0.2s ease-out; }
+  @keyframes laci-admin { from { transform: translateX(100%); } }
+}
