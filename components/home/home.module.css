@@ -246,10 +246,41 @@
 }
 
 /* ---------- Tentang ---------- */
+.about { position: relative; isolation: isolate; overflow: hidden; background: var(--navy); }
+/* Tekstur grain: ubin noise statis yang diulang, bukan filter yang dihitung terus */
+.about::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.08;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2.4 0 0 0 -.85'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 240px;
+}
+.blueprint {
+  position: absolute;
+  z-index: -1;
+  bottom: -40px;
+  left: -60px;
+  width: 1000px;
+  pointer-events: none;
+  opacity: 0.14;
+  mask-image: linear-gradient(90deg, #000 35%, transparent 95%);
+  animation: drift 9s ease-in-out infinite alternate;
+}
+.blueprint svg { display: block; width: 100%; }
+.wheel { animation: wheel 120s linear infinite; }
+@keyframes drift { from { transform: translateX(-15px); } to { transform: translateX(15px); } }
+@keyframes wheel { to { transform: rotate(360deg); } }
+.about .eyebrow { color: #a9c6e6; }
+.about .heading { color: #fff; }
+.about .button { color: var(--navy); background: #fff; }
+.about .button::before,
+.about .button::after { background: #eaf0f7; }
 .aboutGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
 .aboutText { order: -1; }
-.aboutText > p { margin-top: 22px; font-size: 17px; color: var(--muted); }
-.aboutText strong { color: var(--text); }
+.aboutText > p { margin-top: 22px; font-size: 17px; color: rgb(255 255 255 / 0.78); }
+.aboutText strong { color: #fff; }
 .aboutText .button { margin-top: 40px; }
 .aboutPhoto { position: relative; height: 520px; overflow: hidden; }
 .aboutPhoto img { object-fit: cover; }
@@ -554,6 +585,7 @@
   .feature:first-child { border-left: 0; }
   .feature + .feature { border-top: 1px solid var(--line); }
 
+  .blueprint { width: 620px; opacity: 0.09; }
   .aboutPhoto { height: 280px; }
   .aboutDate { padding: 12px 20px; }
   .aboutHover div { font-size: 30px; }
@@ -566,6 +598,6 @@
 @media (prefers-reduced-motion: reduce) {
   .theme *,
   .theme *::before,
-  .theme *::after { transition: none !important; }
+  .theme *::after { animation: none !important; transition: none !important; }
   .card:hover .cardPhoto img { transform: none; }
 }
