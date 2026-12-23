@@ -14,14 +14,15 @@ const smooth = (a: number, b: number, v: number) => {
 
 // Dua pita garis halus di belakang Profil Singkat, terinspirasi pola pengaman (guilloche)
 // pada paspor dan dokumen resmi. Garisnya terpilin pelan dan memudar di belakang teks.
-function draw(ctx: CanvasRenderingContext2D, w: number, h: number, time: number, stacked: boolean) {
-  ctx.clearRect(0, 0, w, h);
+// h adalah tinggi section, spill adalah bagian kanvas yang meluber ke section berikutnya.
+function draw(ctx: CanvasRenderingContext2D, w: number, h: number, spill: number, time: number, stacked: boolean) {
+  ctx.clearRect(0, 0, w, h + spill);
 
   const glow = ctx.createRadialGradient(w * 0.8, h * 0.45, 0, w * 0.8, h * 0.45, w * 0.42);
   glow.addColorStop(0, "rgba(120,170,225,.20)");
   glow.addColorStop(1, "rgba(120,170,225,0)");
   ctx.fillStyle = glow;
-  ctx.fillRect(0, 0, w, h);
+  ctx.fillRect(0, 0, w, h + spill);
 
   const band = (lines: number, phase: number, rgb: string, offset: number, spread: number, alpha: number) => {
     const color = ctx.createLinearGradient(0, 0, w, 0);
@@ -57,7 +58,7 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number, time: number,
   band(26 * density, 0, "67,132,201", 0, 150, 0.55 * strength);
   band(20 * density, 2.2, "4,54,102", 0.02, 120, 0.38 * strength);
 
-  // Memudar di tepi atas dan di belakang teks
+  // Memudar di tepi atas, di belakang teks, dan setelah melewati batas bawah section
   ctx.save();
   ctx.globalCompositeOperation = "destination-out";
   const top = h * (stacked ? 0.72 : 0.34);
@@ -66,6 +67,11 @@ function draw(ctx: CanvasRenderingContext2D, w: number, h: number, time: number,
   fade.addColorStop(1, "rgba(0,0,0,0)");
   ctx.fillStyle = fade;
   ctx.fillRect(0, 0, w, top);
+  fade = ctx.createLinearGradient(0, h + spill * 0.12, 0, h + spill * 0.75);
+  fade.addColorStop(0, "rgba(0,0,0,0)");
+  fade.addColorStop(1, "rgba(0,0,0,1)");
+  ctx.fillStyle = fade;
+  ctx.fillRect(0, h, w, spill);
   if (!stacked) {
     ctx.translate(w * 0.21, h * 0.42);
     ctx.scale(w * 0.35, h * 0.45);
@@ -92,8 +98,9 @@ export default function SilkLines() {
     let visible = false;
     let time = START;
     let last = 0;
+    let spill = 0;
 
-    const paint = () => draw(ctx, canvas.clientWidth, canvas.clientHeight, time, stackedLayout.matches);
+    const paint = () => draw(ctx, canvas.clientWidth, canvas.clientHeight - spill, spill, time, stackedLayout.matches);
     const loop = (now: number) => {
       frame = requestAnimationFrame(loop);
       const elapsed = now - last;
@@ -110,6 +117,8 @@ export default function SilkLines() {
 
     const resize = new ResizeObserver(() => {
       const ratio = Math.min(window.devicePixelRatio, 2);
+      // Luberan diatur di CSS lewat bottom yang bernilai negatif
+      spill = Math.max(0, -parseFloat(getComputedStyle(canvas).bottom) || 0);
       canvas.width = canvas.clientWidth * ratio;
       canvas.height = canvas.clientHeight * ratio;
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
