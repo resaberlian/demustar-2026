@@ -134,7 +134,7 @@ export function FeatureSection() {
 
 export function AboutSection() {
   return (
-    <section className={`${s.section} ${s.about}`}>
+    <section className={s.section}>
       <div className={`${s.container} ${s.aboutGrid}`}>
         <div className={s.aboutPhoto}>
           <Image
@@ -177,7 +177,7 @@ export function AboutSection() {
 
 export function ProgramSection({ programs }: { programs: Program[] | null }) {
   return (
-    <section className={s.section}>
+    <section className={`${s.section} ${s.program}`}>
       <div className={s.container}>
         <div className={s.programHead}>
           <div>

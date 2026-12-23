@@ -243,7 +243,6 @@
 }
 
 /* ---------- Tentang ---------- */
-.about { background: var(--soft); }
 .aboutGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
 .aboutText { order: -1; }
 .aboutText > p { margin-top: 22px; font-size: 17px; color: var(--muted); }
@@ -275,10 +274,11 @@
 }
 
 /* ---------- Program kerja ---------- */
+.program { background: #eaf0f7; }
 .programHead { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px 72px; align-items: end; }
 .programHead > p { color: var(--muted); }
 .programGrid {
-  --offset: 30px;
+  --offset: 26px;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-rows: auto auto auto;
@@ -286,16 +286,25 @@
   margin-top: 90px;
 }
 .card { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
+/* Bidang solid di belakang sampul, supaya gambar berlatar putih tetap punya tepi yang jelas */
 .cardFrame { position: relative; }
 .cardFrame::before {
   content: "";
   position: absolute;
-  inset: 0;
-  border: 1px solid rgb(4 54 102 / 0.4);
-  translate: var(--offset) calc(var(--offset) * -1);
+  inset: calc(var(--offset) * -1) calc(var(--offset) * -1) 0 var(--offset);
+  background: var(--blue);
 }
 .cardPhoto { position: relative; aspect-ratio: 415 / 481; overflow: hidden; background: var(--soft); }
-.cardPhoto img { object-fit: cover; transition: transform 0.9s ease; }
+/* Garis tepi dan gradasi tipis agar sampul menyatu dengan label */
+.cardPhoto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(0deg, rgb(2 37 72 / 0.35), transparent 33%);
+  box-shadow: inset 0 0 0 1px rgb(2 37 72 / 0.12);
+}
+.cardPhoto img { object-fit: cover; object-position: center top; transition: transform 0.9s ease; }
 .card:hover .cardPhoto img { transform: scale(1.07); }
 .cardHover {
   position: absolute;
