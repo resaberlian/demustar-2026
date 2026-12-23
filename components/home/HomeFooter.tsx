@@ -16,8 +16,8 @@ export default function HomeFooter() {
       <div className={`${s.container} ${s.footerGrid}`}>
         <div>
           <div className={s.footerLogos}>
-            <Image src="/logo.PNG" alt="Logo DEMUSTAR" width={80} height={80} />
-            <Image src="/Poltekpin.png" alt="Logo Poltekpin" width={64} height={64} />
+            <Image src="/logo.PNG" alt="Logo DEMUSTAR" width={128} height={128} />
+            <Image src="/Poltekpin.png" alt="Logo Poltekpin" width={128} height={128} />
           </div>
           <h3 className={s.footerName}>Politeknik Imigrasi dan Pemasyarakatan</h3>
           <p>
