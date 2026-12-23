@@ -3,7 +3,6 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import ProgramCover from "./ProgramCover";
 import Reveal from "./Reveal";
-import AboutStage from "./AboutStage";
 import { ArrowUpRight, Icon, Instagram } from "./icons";
 import s from "./home.module.css";
 
@@ -137,7 +136,7 @@ export function FeatureSection() {
 
 export function AboutSection() {
   return (
-    <AboutStage className={`${s.section} ${s.about}`}>
+    <section className={`${s.section} ${s.about}`}>
       <div className={`${s.container} ${s.aboutGrid}`}>
         <div className={s.aboutPhoto}>
           <Image
@@ -173,7 +172,7 @@ export function AboutSection() {
           </Link>
         </div>
       </div>
-    </AboutStage>
+    </section>
   );
 }
 
