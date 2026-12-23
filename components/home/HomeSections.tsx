@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import ProgramCover from "./ProgramCover";
+import Reveal from "./Reveal";
 import SilkLines from "./SilkLines";
 import { ArrowUpRight, Icon, Instagram } from "./icons";
 import s from "./home.module.css";
@@ -177,6 +179,8 @@ export function AboutSection() {
 }
 
 export function ProgramSection({ programs }: { programs: Program[] | null }) {
+  const featured = (programs ?? []).slice(0, 3);
+
   return (
     <section className={`${s.section} ${s.program}`}>
       <div className={s.container}>
@@ -184,48 +188,52 @@ export function ProgramSection({ programs }: { programs: Program[] | null }) {
           <div>
             <span className={s.eyebrow}>Program Unggulan</span>
             <h2 className={s.heading}>Program Kerja DEMUSTAR</h2>
+            <p>
+              Program kerja Demustar sebagai wujud pelaksanaan fungsi legislatif dan
+              pengawasan aspirasi Taruna Politeknik Pengayoman Indonesia.
+            </p>
           </div>
-          <p>
-            Program kerja Demustar sebagai wujud pelaksanaan fungsi legislatif dan
-            pengawasan aspirasi Taruna Politeknik Pengayoman Indonesia.
-          </p>
-        </div>
-
-        <div className={s.programGrid}>
-          {programs?.slice(0, 3).map((p) => (
-            <Link key={p.id} href={`/program-kerja/${p.slug}`} className={s.card}>
-              <div className={s.cardFrame}>
-                <div className={s.cardPhoto}>
-                  <Image
-                    src={p.image_url}
-                    alt={p.nama_program}
-                    fill
-                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                  />
-                  <span className={s.cardHover}>Lihat Detail</span>
-                </div>
-              </div>
-              <div className={s.cardLabel}>
-                <h2>{p.nama_program}</h2>
-                <span className={s.cardArrow}><ArrowUpRight size={24} /></span>
-              </div>
-              <div className={s.cardBody}>
-                <p className={s.cardDesc}>{plainText(p.deskripsi_program)}</p>
-                <div className={s.cardMeta}>
-                  <span>PJ: {p.penanggung_jawab}</span>
-                  <span className={s.status}>Aktif</span>
-                </div>
-              </div>
-            </Link>
-          ))}
-        </div>
-
-        <div className={s.programMore}>
           <Link href="/program-kerja" className={s.button}>
             <span>Lihat Semua Program Kerja</span>
             <ArrowUpRight />
           </Link>
         </div>
+
+        {featured.length > 0 && (
+          <Reveal className={s.programGrid}>
+            {featured.map((p, i) => {
+              const main = i === 0;
+              const shortTitle = p.nama_program.length <= 45;
+              return (
+                <Link
+                  key={p.id}
+                  href={`/program-kerja/${p.slug}`}
+                  className={main ? `${s.card} ${s.cardMain}` : s.card}
+                >
+                  <ProgramCover
+                    src={p.image_url}
+                    alt={p.nama_program}
+                    sizes={main ? "(min-width: 1024px) 55vw, 100vw" : "(min-width: 640px) 300px, 100vw"}
+                  />
+                  <div className={s.cardBody}>
+                    <span className={s.status}>Aktif</span>
+                    <h2>{p.nama_program}</h2>
+                    <p className={!main && shortTitle ? `${s.cardDesc} ${s.cardDescLong}` : s.cardDesc}>
+                      {plainText(p.deskripsi_program)}
+                    </p>
+                    <div className={s.cardMeta}>
+                      <span>PJ: {p.penanggung_jawab}</span>
+                      <span className={s.cardMore}>
+                        <span className={main ? undefined : s.srOnly}>Lihat Detail</span>
+                        <ArrowUpRight size={main ? 18 : 22} />
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
+          </Reveal>
+        )}
       </div>
     </section>
   );
