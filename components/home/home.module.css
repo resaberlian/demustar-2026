@@ -9,13 +9,15 @@
   --text: #18181b;
   --muted: #6b6b74;
   --heading: var(--home-heading), "Arial Narrow", sans-serif;
-  /* Menyejajarkan isi navbar dan hero yang selebar layar dengan .container */
-  --gutter: max(24px, calc((100vw - 1368px) / 2 + 24px));
-  --content: min(1320px, calc(100vw - 48px));
+  /* Menyejajarkan bagian selebar layar dengan .container. Memakai cqw dari .page
+     dan .nav, bukan vw, karena vw ikut menghitung lebar scrollbar. */
+  --gutter: max(24px, calc((100cqw - 1368px) / 2 + 24px));
+  --content: min(1320px, calc(100cqw - 48px));
   color: var(--text);
 }
 
 .page {
+  container-type: inline-size;
   background: #fff;
   overflow-x: clip;
   font-size: 16px;
@@ -90,6 +92,7 @@
 
 /* ---------- Navbar ---------- */
 .nav {
+  container-type: inline-size;
   position: fixed;
   z-index: 50;
   inset: 0 0 auto;
