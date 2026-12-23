@@ -9,6 +9,9 @@
   --text: #18181b;
   --muted: #6b6b74;
   --heading: var(--home-heading), "Arial Narrow", sans-serif;
+  /* Menyejajarkan isi navbar dan hero yang selebar layar dengan .container */
+  --gutter: max(24px, calc((100vw - 1368px) / 2 + 24px));
+  --content: min(1320px, calc(100vw - 48px));
   color: var(--text);
 }
 
@@ -99,7 +102,7 @@
   align-items: center;
   justify-content: space-between;
   height: 99px;
-  padding-inline: 24px;
+  padding-inline: var(--gutter);
 }
 .brand { display: flex; align-items: center; gap: 12px; }
 .brand img { width: 60px; height: 60px; object-fit: contain; }
@@ -125,10 +128,13 @@
 .mobilePanel, .backdrop { display: none; }
 
 /* ---------- Hero ---------- */
-.hero { position: relative; color: #fff; }
+.hero {
+  position: relative;
+  color: #fff;
+}
 .heroPhoto {
   position: absolute;
-  inset: 0 0 0 100px;
+  inset: 0;
   overflow: hidden;
   background: var(--ink);
 }
@@ -141,8 +147,8 @@
 }
 .heroContent {
   position: relative;
-  max-width: 900px;
-  padding: 110px 24px 90px 160px;
+  max-width: calc(var(--gutter) + 740px);
+  padding: 110px 24px 90px var(--gutter);
   font-size: 18px;
 }
 .heroContent > p { max-width: 680px; margin-top: 16px; }
@@ -169,8 +175,7 @@
 .heroStrip {
   position: relative;
   display: grid;
-  grid-template-columns: 1.7fr 1fr 1.1fr;
-  margin-left: 100px;
+  grid-template-columns: calc(var(--gutter) + var(--content) * 0.43) 1fr calc(var(--gutter) + var(--content) * 0.3);
   color: var(--muted);
   background: #fff;
   border-bottom: 1px solid var(--line);
@@ -180,13 +185,13 @@
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding: 36px 40px 36px 60px;
+  padding: 36px 40px 36px var(--gutter);
   color: #fff;
   background: var(--blue);
 }
 .stripMain .button { flex: none; padding-inline: 28px; }
 .stripCell { padding: 36px 32px; font-size: 15px; line-height: 1.6; }
-.stripCell + .stripCell { border-left: 1px solid var(--line); }
+.stripCell + .stripCell { padding-right: var(--gutter); border-left: 1px solid var(--line); }
 .stripTitle {
   margin-bottom: 8px;
   font-family: var(--heading);
@@ -391,6 +396,7 @@
 @media (max-width: 1279px) {
   .heroStrip { grid-template-columns: 1fr 1fr; }
   .stripMain { grid-column: 1 / -1; }
+  .stripCell { padding-inline: 24px; }
   .feature { padding: 56px 32px; }
   .programGrid { --offset: 20px; column-gap: 36px; }
 }
@@ -426,11 +432,8 @@
   .mobileLink[aria-current] { color: #fff; background: var(--blue); }
   .mobileFoot { padding: 24px; font-size: 13px; color: var(--muted); }
 
-  .heroPhoto { left: 40px; }
-  .heroStrip { margin-left: 40px; }
-  .heroContent { padding: 88px 24px 72px 72px; }
+  .heroContent { padding-block: 88px 72px; }
   .heroTitle { font-size: 52px; }
-  .stripMain { padding-left: 32px; }
 
   .aboutGrid { grid-template-columns: 1fr; gap: 48px; }
   .aboutText { order: 0; }
@@ -453,8 +456,7 @@
   .heading { font-size: 34px; }
   .button { width: 100%; padding-inline: 24px; }
 
-  .heroPhoto { left: 0; }
-  .heroStrip { grid-template-columns: 1fr; margin-left: 0; }
+  .heroStrip { grid-template-columns: 1fr; }
   .heroContent { padding: 56px 24px; font-size: 16px; }
   .heroPhoto::after { background: rgb(5 27 51 / 0.78); }
   .heroTitle { font-size: 40px; }
