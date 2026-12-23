@@ -5,7 +5,6 @@ import {
   AboutSection,
   FeatureSection,
   HeroSection,
-  LocationSection,
   ProgramSection,
 } from "../components/home/HomeSections";
 import s from "../components/home/home.module.css";
@@ -23,7 +22,6 @@ export default async function Home() {
       <FeatureSection />
       <AboutSection />
       <ProgramSection programs={programs} />
-      <LocationSection />
       <HomeFooter programs={programs} />
     </div>
   );

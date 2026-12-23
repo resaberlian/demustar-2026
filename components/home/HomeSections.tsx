@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ArrowUpRight, Icon, Instagram, Pin } from "./icons";
+import { ArrowUpRight, Icon, Instagram } from "./icons";
 import s from "./home.module.css";
 
 export interface Program {
@@ -226,26 +226,6 @@ export function ProgramSection({ programs }: { programs: Program[] | null }) {
           </Link>
         </div>
       </div>
-    </section>
-  );
-}
-
-export function LocationSection() {
-  return (
-    <section className={s.location}>
-      <div className={s.locationPanel}>
-        <div className={s.locationCard}>
-          <span className={s.locationIcon}><Pin size={26} /></span>
-          <h2>Lokasi</h2>
-          <p>Tanah Tinggi, Kec. Tangerang, Kota Tangerang, Banten 15119</p>
-        </div>
-      </div>
-      <iframe
-        className={s.map}
-        title="Lokasi"
-        loading="lazy"
-        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.696055825076!2d106.6428042!3d-6.171435799999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f93c8580d1bf%3A0xa0d36ca7daaea455!2sKampus%20POLTEKIP%20dan%20POLTEKIM%20Tangerang!5e0!3m2!1sid!2sid!4v1770710408974!5m2!1sid!2sid"
-      />
     </section>
   );
 }
