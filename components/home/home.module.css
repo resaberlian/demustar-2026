@@ -605,9 +605,13 @@
   .card:not(.cardMain) .cardPhoto { aspect-ratio: 16 / 10; }
   .card:not(.cardMain) .cardPhoto:not(.cardPaper) img { object-position: center 75%; }
   .card:not(.cardMain) .cardPaper .cover { inset: 26px 24% auto; }
-  .cardMain { --cut: 40px; min-height: 520px; }
-  .cardMain .cardPhoto::after { background: linear-gradient(rgb(2 37 72 / 0.1) 12%, rgb(2 37 72 / 0.72) 46%, var(--navy) 94%); }
-  .cardMain .cardBody { padding: 84px 22px 22px; }
+  /* Foto di atas dan teks di bawahnya, supaya judul panjang tidak menutupi wajah */
+  .cardMain { --cut: 40px; min-height: 0; }
+  .cardMain .cardPhoto { position: relative; inset: auto; aspect-ratio: 4 / 3; }
+  .cardMain .cardPhoto::after,
+  .cardMain .cardPaper::after { background: linear-gradient(rgb(2 37 72 / 0) 75%, var(--navy)); }
+  .cardMain .cardBody { position: static; padding: 14px 22px 22px; }
+  .cardMain h2 { margin-top: 0; }
   .cardMain .status { top: 22px; padding-left: 22px; }
   .cardMain h2 { font-size: 24px; }
   .cardMain .cardMeta { padding-right: 24px; font-size: 13px; }
