@@ -222,8 +222,6 @@
   text-align: center;
   color: var(--muted);
   border-right: 1px solid var(--line);
-  /* Ujung bawah garis kolom memudar ke Profil Singkat */
-  border-image: linear-gradient(var(--line) 55%, transparent) 1;
 }
 .feature:first-child { border-left: 1px solid var(--line); }
 .feature svg { color: var(--blue); }
@@ -249,6 +247,18 @@
 
 /* ---------- Tentang ---------- */
 .about { position: relative; isolation: isolate; padding-block: 72px; background: #fff; }
+/* Garis pemisah selebar konten, bertemu dengan garis kolom di atasnya */
+.about::before,
+.about::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: max(24px, 50% - 660px);
+  left: max(24px, 50% - 660px);
+  height: 1px;
+  background: var(--line);
+}
+.about::after { top: auto; bottom: 0; }
 .aboutGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
 .aboutText { order: -1; }
 .aboutText > p { margin-top: 22px; font-size: 17px; color: #4b4b55; }
@@ -282,7 +292,7 @@
 /* ---------- Program kerja ---------- */
 /* Mulai dari putih yang sama dengan Profil Singkat, lalu berubah bertahap */
 .program {
-  padding-block: 76px 96px;
+  padding-block: 72px 96px;
   background: linear-gradient(#fff, #fbfcfe 90px, #f4f7fb 210px, #edf2f8 330px, #eaf0f7 420px);
 }
 .program > .container { position: relative; }
@@ -615,7 +625,7 @@
   .stripCell + .stripCell { border-top: 1px solid var(--line); border-left: 0; }
 
   .featureGrid { grid-template-columns: 1fr; }
-  .feature { padding: 48px 24px 56px; border: 0; border-image: none; }
+  .feature { padding: 48px 24px 56px; border: 0; }
   .feature:first-child { border-left: 0; }
   .feature + .feature { border-top: 1px solid var(--line); }
 
