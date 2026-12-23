@@ -30,10 +30,12 @@ export default function ProgramCover({ src, alt, sizes }: { src: string; alt: st
 
   return (
     <div className={paper ? `${s.cardPhoto} ${s.cardPaper}` : s.cardPhoto}>
-      {src && (
+      {src ? (
         <div className={s.cover}>
           <Image src={src} alt={alt} fill sizes={sizes} onLoad={(e) => setPaper(isDocument(e.currentTarget))} />
         </div>
+      ) : (
+        <div className={s.coverEmpty} />
       )}
     </div>
   );

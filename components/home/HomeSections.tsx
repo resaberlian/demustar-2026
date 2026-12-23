@@ -177,7 +177,8 @@ export function AboutSection() {
 }
 
 export function ProgramSection({ programs }: { programs: Program[] | null }) {
-  const featured = (programs ?? []).slice(0, 3);
+  // Ada laporan kegiatan yang tersimpan di tabel program_kerja. Di sini hanya program kerja yang tampil.
+  const featured = (programs ?? []).filter((p) => !/^\s*laporan\b/i.test(p.nama_program)).slice(0, 3);
 
   return (
     <section className={`${s.section} ${s.program}`}>
