@@ -48,18 +48,6 @@ export default function HomeFooter({ programs }: { programs: Program[] | null })
           <p>
             Dewan Musyawarah Taruna sebagai wadah aspirasi dan representasi taruna Politeknik Imigrasi dan Pemasyarakatan.
           </p>
-          <p className={s.socialLabel}>Ikuti Kami:</p>
-          <ul className={s.socials}>
-            {socials.map((name) => (
-              <li key={name}>
-                {/* Kedua akun memakai tautan yang sama, sesuai situs asli */}
-                <a href="https://instagram.com/demustar_poltekimipas" target="_blank" rel="noopener noreferrer">
-                  <span className={s.socialIcon}><Instagram size={18} /></span>
-                  <span>{name}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
         </div>
 
         <div>
@@ -81,13 +69,18 @@ export default function HomeFooter({ programs }: { programs: Program[] | null })
         </div>
 
         <div>
-          <h4 className={s.footerTitle}>Lokasi</h4>
-          <p>Tanah Tinggi, Kec. Tangerang, Kota Tangerang, Banten 15119</p>
-          <iframe
-            className={s.map}
-            title="Lokasi"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.696055825076!2d106.6428042!3d-6.171435799999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f93c8580d1bf%3A0xa0d36ca7daaea455!2sKampus%20POLTEKIP%20dan%20POLTEKIM%20Tangerang!5e0!3m2!1sid!2sid!4v1770710408974!5m2!1sid!2sid"
-          />
+          <h4 className={s.footerTitle}>Ikuti Kami:</h4>
+          <ul className={s.socials}>
+            {socials.map((name) => (
+              <li key={name}>
+                {/* Kedua akun memakai tautan yang sama, sesuai situs asli */}
+                <a href="https://instagram.com/demustar_poltekimipas" target="_blank" rel="noopener noreferrer">
+                  <span className={s.socialIcon}><Instagram size={18} /></span>
+                  <span>{name}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div>

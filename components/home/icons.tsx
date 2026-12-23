@@ -20,3 +20,10 @@ export const Instagram = ({ size = 22 }: { size?: number }) => (
     <path d="M17.5 6.5h.01" />
   </Icon>
 );
+
+export const Pin = ({ size = 20 }: { size?: number }) => (
+  <Icon size={size}>
+    <path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z" />
+    <circle cx="12" cy="10" r="2.5" />
+  </Icon>
+);

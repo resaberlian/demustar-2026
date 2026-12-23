@@ -370,6 +370,54 @@
 .status { padding: 2px 12px; font-weight: 600; color: var(--blue); border: 1px solid var(--blue); }
 .programMore { margin-top: 72px; text-align: center; }
 
+/* ---------- Lokasi ---------- */
+/* Peta mulai tepat di tepi panel. Kotak info Google bisa berubah tinggi,
+   jadi panel sengaja tidak menindih peta. */
+.location { --panel: 400px; --offset: 26px; position: relative; height: 480px; background: #fff; }
+.map {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: calc(100% - var(--gutter) - var(--panel) - var(--offset));
+  height: 100%;
+  background: #e5e9ee;
+  border: 0;
+  filter: saturate(0.85);
+}
+.locationPanel {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: var(--gutter);
+  width: var(--panel);
+  translate: 0 calc(-50% + var(--offset) / 2);
+}
+.locationPanel::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--offset) * -1) calc(var(--offset) * -1) var(--offset) var(--offset);
+  background: var(--blue);
+}
+.locationCard { position: relative; padding: 36px 40px; color: rgb(255 255 255 / 0.85); background: var(--navy); }
+.locationIcon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  color: var(--navy);
+  background: #fff;
+  border-radius: 50%;
+}
+.locationCard h2 {
+  margin: 20px 0 8px;
+  font-family: var(--heading);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-transform: uppercase;
+  color: #fff;
+}
+.locationCard p { font-size: 18px; }
+
 /* ---------- Footer ---------- */
 .footer {
   position: relative;
@@ -404,7 +452,6 @@
 .footerName { margin-bottom: 8px; }
 .footerTitle { margin-bottom: 32px; letter-spacing: 1.5px; }
 .footerMenu { display: grid; grid-template-rows: repeat(3, auto); grid-auto-flow: column; justify-content: start; column-gap: 48px; margin-top: -6px; }
-.socialLabel { margin: 26px 0 12px; font-weight: 600; color: #fff; }
 .footerLink { display: flex; align-items: center; min-height: 36px; white-space: nowrap; transition: color 0.2s, translate 0.2s; }
 .footerLink:hover { color: #fff; translate: 6px 0; }
 .socials { display: grid; gap: 10px; }
@@ -422,17 +469,6 @@
   transition: color 0.2s, background-color 0.2s;
 }
 .socials a:hover .socialIcon { color: var(--navy); background: #fff; }
-.map {
-  display: block;
-  width: 100%;
-  height: 124px;
-  margin-top: 18px;
-  border: 0;
-  border-radius: 5px;
-  filter: saturate(0.55) brightness(0.88);
-  transition: filter 0.3s;
-}
-.map:hover { filter: none; }
 .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .gallery a { position: relative; display: block; aspect-ratio: 1; overflow: hidden; border-radius: 5px; }
 .gallery img { object-fit: cover; transition: transform 0.5s ease; }
@@ -488,13 +524,15 @@
   .aboutText { order: 0; }
   .aboutPhoto { height: 420px; }
   .programHead { grid-template-columns: 1fr; }
+  .location { height: auto; padding-top: 88px; }
+  .locationPanel { position: relative; inset: auto; width: auto; margin-inline: 24px 50px; translate: none; }
+  .map { position: static; display: block; width: 100%; height: 340px; margin-top: 48px; }
   .programGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; margin-top: 72px; }
   .card { margin-bottom: 56px; }
   .programMore { margin-top: 24px; }
   .footerGrid { grid-template-columns: 1fr 1fr; gap: 56px 48px; padding-block: 72px; }
   .footerLink { min-height: 44px; }
   .gallery { max-width: 340px; }
-  .map { height: 160px; }
 }
 
 /* Kartu ganjil terakhir ditaruh di tengah pada susunan dua kolom */
@@ -526,10 +564,14 @@
   .aboutDate { padding: 12px 20px; }
   .aboutHover div { font-size: 30px; }
 
+  .location { --offset: 14px; padding-top: 64px; }
+  .locationPanel { margin-inline: 24px 38px; }
+  .locationCard { padding: 28px 24px; }
+  .locationCard h2 { font-size: 34px; }
+  .map { height: 320px; margin-top: 36px; }
   .programGrid { --offset: 14px; grid-template-columns: minmax(0, 1fr); margin-top: 52px; }
   .footerGrid { grid-template-columns: 1fr; gap: 48px; padding-block: 72px 64px; }
   .footerTitle { margin-bottom: 22px; }
-  .map { height: 180px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
