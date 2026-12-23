@@ -425,10 +425,16 @@
   color: rgb(255 255 255 / 0.75);
   background: var(--navy);
 }
-.dotsLeft,
-.dotsRight { position: absolute; z-index: -1; bottom: -30px; width: 520px; fill: rgb(255 255 255 / 0.05); }
-.dotsLeft { left: -130px; }
-.dotsRight { right: -160px; }
+.floraLeft,
+.floraRight {
+  position: absolute;
+  z-index: -1;
+  aspect-ratio: 1;
+  pointer-events: none;
+  background: url("/siluet-footer.svg") center / contain no-repeat;
+}
+.floraLeft { bottom: -190px; left: -190px; width: 480px; opacity: 0.07; }
+.floraRight { top: -170px; right: -210px; width: 860px; opacity: 0.09; }
 
 .footerGrid {
   display: grid;
@@ -508,7 +514,7 @@
 .map:focus-within iframe { filter: grayscale(1) invert(1) contrast(1.35) brightness(1.2); }
 .address { display: flex; gap: 10px; margin-top: 14px; font-size: 15px; }
 .address svg { flex: none; margin-top: 3px; color: #fff; }
-.footerBottom { padding-block: 18px; font-size: 15px; border-top: 1px solid rgb(255 255 255 / 0.12); }
+.footerBottom { padding-block: 18px; font-size: 15px; background: var(--navy); border-top: 1px solid rgb(255 255 255 / 0.12); }
 
 /* ---------- Tablet ---------- */
 @media (max-width: 1279px) {
@@ -569,6 +575,8 @@
   .cardMain { grid-row: auto; grid-template-columns: minmax(0, 1fr); min-height: 540px; }
   .card:nth-child(2):last-child { grid-row: auto; }
   .footerGrid { grid-template-columns: 1fr 1fr; gap: 44px 48px; padding-block: 56px 48px; }
+  .floraLeft { display: none; }
+  .floraRight { top: auto; right: -240px; bottom: -120px; width: 640px; }
   .footerMenu { grid-template-rows: repeat(3, auto); grid-auto-flow: column; column-gap: 48px; margin-top: -10px; }
   .footerLink { min-height: 44px; }
 }

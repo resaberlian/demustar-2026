@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import DotPattern from "./DotPattern";
 import { headingFont } from "./fonts";
 import { Instagram, Pin } from "./icons";
 import { navLinks } from "./links";
@@ -11,8 +10,9 @@ const socials = ["@demustar_poltekimipas", "@poltekimipas.id"];
 export default function HomeFooter() {
   return (
     <footer className={`${s.theme} ${headingFont.variable} ${s.footer}`}>
-      <DotPattern className={s.dotsLeft} />
-      <DotPattern className={s.dotsRight} />
+      {/* Siluet melati, kapas, dan padi; kapas dan padi diambil dari lambang Demustar */}
+      <span className={s.floraLeft} aria-hidden="true" />
+      <span className={s.floraRight} aria-hidden="true" />
 
       <div className={`${s.container} ${s.footerGrid}`}>
         <div>
