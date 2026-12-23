@@ -30,7 +30,7 @@ export default function RootLayout({
         <main className="min-h-screen">
           {children}
         </main>
-      {/* Footer Beranda dirender di app/page.tsx karena memakai data program */}
+      {/* Footer Beranda dirender di app/page.tsx */}
       <RouteChrome home={null} other={
       <footer className="bg-gradient-to-b from-gray-900 via-black to-gray-900 text-white border-t border-yellow-600/20">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">

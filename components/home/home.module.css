@@ -426,17 +426,18 @@
   background: var(--navy);
 }
 .dotsLeft,
-.dotsRight { position: absolute; z-index: -1; bottom: 70px; width: 620px; fill: rgb(255 255 255 / 0.065); }
+.dotsRight { position: absolute; z-index: -1; bottom: -30px; width: 520px; fill: rgb(255 255 255 / 0.05); }
 .dotsLeft { left: -130px; }
-.dotsRight { right: -190px; bottom: 90px; }
+.dotsRight { right: -160px; }
 
 .footerGrid {
   display: grid;
-  grid-template-columns: 1.2fr 1fr 0.95fr 290px;
-  gap: 60px;
-  padding-block: 110px;
+  grid-template-columns: 1.35fr 0.75fr 1fr 1.25fr;
+  gap: 56px;
+  padding-block: 56px 38px;
 }
-.footerLogos { display: flex; align-items: center; gap: 18px; margin: -14px 0 20px -6px; }
+.footerLogos { display: flex; align-items: center; gap: 14px; margin: 0 0 14px -4px; }
+.footerLogos img { width: auto; height: 56px; }
 .footerName,
 .footerTitle {
   font-family: var(--heading);
@@ -447,32 +448,31 @@
   color: #fff;
 }
 .footerName { margin-bottom: 8px; }
-.footerTitle { margin-bottom: 32px; letter-spacing: 1.5px; }
-.footerMenu { display: grid; grid-template-rows: repeat(3, auto); grid-auto-flow: column; justify-content: start; column-gap: 48px; margin-top: -6px; }
-.footerLink { display: flex; align-items: center; min-height: 36px; white-space: nowrap; transition: color 0.2s, translate 0.2s; }
+.footerTitle { margin-bottom: 20px; letter-spacing: 1.5px; }
+.footerMenu { display: grid; justify-content: start; margin-top: -4px; }
+.footerLink { display: flex; align-items: center; min-height: 32px; white-space: nowrap; transition: color 0.2s, translate 0.2s; }
 .footerLink:hover { color: #fff; translate: 6px 0; }
-.socials { display: grid; gap: 10px; }
+.socials { display: grid; gap: 4px; }
 .socials a { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; transition: color 0.2s; }
 .socials a:hover { color: #fff; }
 .socialIcon {
   display: grid;
   flex: none;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 36px;
+  height: 36px;
   color: #fff;
   background: rgb(255 255 255 / 0.12);
   border-radius: 50%;
   transition: color 0.2s, background-color 0.2s;
 }
 .socials a:hover .socialIcon { color: var(--navy); background: #fff; }
-.socialLabel { margin: 24px 0 12px; font-weight: 600; color: #fff; }
-/* Peta setinggi galeri, diwarnai biru senada footer dengan filter dan lapisan
+/* Peta kecil, diwarnai biru senada footer dengan filter dan lapisan
    "screen", lalu diperkecil agar kontrol Google proporsional. Tetap bisa diklik. */
 .map {
   position: relative;
   isolation: isolate;
-  height: 190px;
+  height: 150px;
   overflow: hidden;
   background: var(--blue);
   border-radius: 5px;
@@ -506,18 +506,13 @@
 }
 .map:hover iframe,
 .map:focus-within iframe { filter: grayscale(1) invert(1) contrast(1.35) brightness(1.2); }
-.address { display: flex; gap: 10px; margin-top: 16px; }
+.address { display: flex; gap: 10px; margin-top: 14px; font-size: 15px; }
 .address svg { flex: none; margin-top: 3px; color: #fff; }
-.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.gallery a { position: relative; display: block; aspect-ratio: 1; overflow: hidden; border-radius: 5px; }
-.gallery img { object-fit: cover; transition: transform 0.5s ease; }
-.gallery a:hover img { transform: scale(1.1); }
-.footerBottom { padding-block: 28px; border-top: 1px solid rgb(255 255 255 / 0.12); }
+.footerBottom { padding-block: 18px; font-size: 15px; border-top: 1px solid rgb(255 255 255 / 0.12); }
 
 /* ---------- Tablet ---------- */
 @media (max-width: 1279px) {
-  .footerGrid { grid-template-columns: 1.15fr 0.95fr 1fr 230px; gap: 36px; }
-  .footerMenu { column-gap: 28px; }
+  .footerGrid { grid-template-columns: 1.2fr 0.6fr 1fr 1.2fr; gap: 32px; }
   .heroStrip { grid-template-columns: 1fr 1fr; }
   .stripMain { grid-column: 1 / -1; }
   .stripCell { padding-inline: 24px; }
@@ -573,9 +568,9 @@
   .card { grid-template-columns: 34% minmax(0, 1fr); min-height: 284px; }
   .cardMain { grid-row: auto; grid-template-columns: minmax(0, 1fr); min-height: 540px; }
   .card:nth-child(2):last-child { grid-row: auto; }
-  .footerGrid { grid-template-columns: 1fr 1fr; gap: 56px 48px; padding-block: 72px; }
+  .footerGrid { grid-template-columns: 1fr 1fr; gap: 44px 48px; padding-block: 56px 48px; }
+  .footerMenu { grid-template-rows: repeat(3, auto); grid-auto-flow: column; column-gap: 48px; margin-top: -10px; }
   .footerLink { min-height: 44px; }
-  .gallery { max-width: 340px; }
 }
 
 /* Kartu ganjil terakhir ditaruh di tengah pada susunan dua kolom */
@@ -626,8 +621,8 @@
   .cardMain h2 { font-size: 24px; }
   .cardMain .cardMeta { padding-right: 24px; font-size: 13px; }
   .cardMain .cardMore { font-size: 15px; }
-  .footerGrid { grid-template-columns: 1fr; gap: 48px; padding-block: 72px 64px; }
-  .footerTitle { margin-bottom: 22px; }
+  .footerGrid { grid-template-columns: 1fr; gap: 36px; padding-block: 48px 40px; }
+  .footerTitle { margin-bottom: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

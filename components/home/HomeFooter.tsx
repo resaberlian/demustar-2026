@@ -4,14 +4,11 @@ import DotPattern from "./DotPattern";
 import { headingFont } from "./fonts";
 import { Instagram, Pin } from "./icons";
 import { navLinks } from "./links";
-import type { Program } from "./HomeSections";
 import s from "./home.module.css";
 
 const socials = ["@demustar_poltekimipas", "@poltekimipas.id"];
 
-export default function HomeFooter({ programs }: { programs: Program[] | null }) {
-  const gallery = (programs ?? []).filter((p) => p.image_url).slice(0, 6);
-
+export default function HomeFooter() {
   return (
     <footer className={`${s.theme} ${headingFont.variable} ${s.footer}`}>
       <DotPattern className={s.dotsLeft} />
@@ -27,18 +24,6 @@ export default function HomeFooter({ programs }: { programs: Program[] | null })
           <p>
             Dewan Musyawarah Taruna sebagai wadah aspirasi dan representasi taruna Politeknik Imigrasi dan Pemasyarakatan.
           </p>
-          <p className={s.socialLabel}>Ikuti Kami:</p>
-          <ul className={s.socials}>
-            {socials.map((name) => (
-              <li key={name}>
-                {/* Kedua akun memakai tautan yang sama, sesuai situs asli */}
-                <a href="https://instagram.com/demustar_poltekimipas" target="_blank" rel="noopener noreferrer">
-                  <span className={s.socialIcon}><Instagram size={18} /></span>
-                  <span>{name}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
         </div>
 
         <div>
@@ -60,6 +45,21 @@ export default function HomeFooter({ programs }: { programs: Program[] | null })
         </div>
 
         <div>
+          <h4 className={s.footerTitle}>Ikuti Kami</h4>
+          <ul className={s.socials}>
+            {socials.map((name) => (
+              <li key={name}>
+                {/* Kedua akun memakai tautan yang sama, sesuai situs asli */}
+                <a href="https://instagram.com/demustar_poltekimipas" target="_blank" rel="noopener noreferrer">
+                  <span className={s.socialIcon}><Instagram size={18} /></span>
+                  <span>{name}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
           <h4 className={s.footerTitle}>Lokasi</h4>
           <div className={s.map}>
             <iframe
@@ -72,19 +72,6 @@ export default function HomeFooter({ programs }: { programs: Program[] | null })
             <Pin />
             <span>Tanah Tinggi, Kec. Tangerang, Kota Tangerang, Banten 15119</span>
           </p>
-        </div>
-
-        <div>
-          <h4 className={s.footerTitle}>Program Kerja</h4>
-          <ul className={s.gallery}>
-            {gallery.map((p) => (
-              <li key={p.id}>
-                <Link href={`/program-kerja/${p.slug}`}>
-                  <Image src={p.image_url} alt={p.nama_program} fill sizes="120px" />
-                </Link>
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
 

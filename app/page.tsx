@@ -22,7 +22,7 @@ export default async function Home() {
       <FeatureSection />
       <AboutSection />
       <ProgramSection programs={programs} />
-      <HomeFooter programs={programs} />
+      <HomeFooter />
     </div>
   );
 }
