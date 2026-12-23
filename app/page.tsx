@@ -1,10 +1,12 @@
 import { supabase } from "../src/lib/supabase";
-import { 
-  AnimatedHeroSection, 
-  AnimatedInfoCards, 
-  AnimatedProfileSection,
-  AnimatedProgramSection 
-} from './AnimatedSections';
+import { headingFont } from "../components/home/fonts";
+import {
+  AboutSection,
+  FeatureSection,
+  HeroSection,
+  ProgramSection,
+} from "../components/home/HomeSections";
+import s from "../components/home/home.module.css";
 
 export default async function Home() {
   // Ambil data dari database (JANGAN DIUBAH INI)
@@ -14,22 +16,11 @@ export default async function Home() {
     .order("created_at", { ascending: false });
 
   return (
-    <main className="min-h-screen bg-black text-white">
-      
-      {/* Hero Section dengan Animasi */}
-      <AnimatedHeroSection />
-
-      {/* Info Cards dengan Animasi */}
-      <AnimatedInfoCards />
-
-      {/* Profile Section dengan Animasi */}
-      <AnimatedProfileSection />
-
-      {/* Program Kerja dengan Animasi - Data dari database */}
-      <AnimatedProgramSection programs={programs} />
-
-      {/* Footer kamu (kalau ada) taruh di sini */}
-      
-    </main>
+    <div className={`${s.theme} ${s.page} ${headingFont.variable}`}>
+      <HeroSection />
+      <FeatureSection />
+      <AboutSection />
+      <ProgramSection programs={programs} />
+    </div>
   );
 }
