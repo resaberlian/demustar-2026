@@ -6,6 +6,9 @@ import {
   AnimatedProgramSection 
 } from './AnimatedSections';
 
+// Dibaca ulang di setiap kunjungan, supaya perubahan dari admin langsung tampil
+export const dynamic = "force-dynamic";
+
 export default async function Home() {
   // Ambil data dari database (JANGAN DIUBAH INI)
   const { data: programs } = await supabase
