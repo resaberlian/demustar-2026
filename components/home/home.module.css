@@ -247,22 +247,7 @@
 
 /* ---------- Tentang ---------- */
 .about { position: relative; isolation: isolate; overflow: hidden; padding-block: 72px; background: #fff; }
-/* Kursi sidang berpusat di bawah kolom teks, memudar ke atas */
-.parliament {
-  position: absolute;
-  z-index: -1;
-  bottom: 0;
-  left: calc(var(--gutter) + var(--content) * 0.24);
-  width: 1040px;
-  max-width: none;
-  translate: -50% 0;
-  pointer-events: none;
-  stroke: var(--blue);
-  stroke-linecap: round;
-  mask-image: linear-gradient(transparent, #000 45%);
-}
-.parliament path { opacity: 0.08; animation: voice 6.5s ease-in-out infinite; }
-@keyframes voice { 0%, 50%, 100% { opacity: 0.08; } 22% { opacity: 0.22; } }
+.silk { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .aboutGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
 .aboutText { order: -1; }
 .aboutText > p { margin-top: 22px; font-size: 17px; color: #4b4b55; }
@@ -528,6 +513,7 @@
   .heroTitle { font-size: 52px; }
 
   .about { padding-block: 56px; }
+  .silk { top: auto; height: 300px; }
   .aboutGrid { grid-template-columns: 1fr; gap: 40px; }
   .aboutText { order: 0; }
   .aboutPhoto { height: 420px; }
@@ -566,7 +552,6 @@
   .feature + .feature { border-top: 1px solid var(--line); }
 
   .about { padding-block: 48px; }
-  .parliament { left: 50%; width: 560px; opacity: 0.7; }
   .aboutPhoto { height: 280px; }
   .aboutHover div { font-size: 30px; }
 
