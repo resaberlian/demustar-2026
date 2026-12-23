@@ -3,7 +3,6 @@ import './globals.css';
 import Navbar from '../components/Navbar';
 import RouteChrome from '../components/RouteChrome';
 import HomeNavbar from '../components/home/HomeNavbar';
-import HomeFooter from '../components/home/HomeFooter';
 import Image from 'next/image'
 
 import { Hanken_Grotesk } from "next/font/google";
@@ -31,7 +30,8 @@ export default function RootLayout({
         <main className="min-h-screen">
           {children}
         </main>
-      <RouteChrome home={<HomeFooter />} other={
+      {/* Footer Beranda dirender di app/page.tsx karena memakai data program */}
+      <RouteChrome home={null} other={
       <footer className="bg-gradient-to-b from-gray-900 via-black to-gray-900 text-white border-t border-yellow-600/20">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
         

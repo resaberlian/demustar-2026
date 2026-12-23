@@ -1,5 +1,6 @@
 import { supabase } from "../src/lib/supabase";
 import { headingFont } from "../components/home/fonts";
+import HomeFooter from "../components/home/HomeFooter";
 import {
   AboutSection,
   FeatureSection,
@@ -21,6 +22,7 @@ export default async function Home() {
       <FeatureSection />
       <AboutSection />
       <ProgramSection programs={programs} />
+      <HomeFooter programs={programs} />
     </div>
   );
 }
